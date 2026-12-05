@@ -278,6 +278,36 @@ describe("drawing the card", () => {
     expect(recording.text()).toContain("Quoted");
   });
 
+  it.each(["\n", "<br>\n"])(
+    "draws a single break at the body line height (%j)",
+    async (lineBreak) => {
+      const first = "First line";
+      const second = "Second line";
+      const paragraph = "Next paragraph";
+      const blocks = shareCardBlocks(
+        `<p>${first}${lineBreak}<em>${second}</em></p>\n<p>${paragraph}</p>`,
+      );
+      await renderShareCard(input({ blocks }));
+
+      const body = recording
+        .of("fillText")
+        .filter((call) =>
+          [first, second, paragraph].includes(String(call.args[0])),
+        );
+      expect(body.map((call) => call.args[0])).toEqual([
+        first,
+        second,
+        paragraph,
+      ]);
+      expect(new Set(body.map((call) => call.args[1])).size).toBe(1);
+      const [firstY, secondY, paragraphY] = body.map((call) =>
+        Number(call.args[2]),
+      );
+      expect(secondY - firstY).toBe(24);
+      expect(paragraphY - secondY).toBe(38);
+    },
+  );
+
   it.each(["post", "quote"])(
     "preserves every character when wrapping a long URL in a %s",
     async (placement) => {
