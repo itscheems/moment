@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Dialog } from "../../components/Dialog";
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 
-import { notify } from "../../components/Feedback";
+import { notifyAction } from "../../components/ActionToast";
 import { Icon } from "../../components/icons";
 import { useDocumentScrollLock } from "../../components/useDocumentScrollLock";
 import {
@@ -107,7 +107,7 @@ export function ShareCardDialog({
     link.href = stage.url;
     link.download = fileName(resolvedInput.current);
     link.click();
-    notify(t("图片已保存"));
+    notifyAction(t("图片已保存"));
     onOpenChange(false);
   };
 
@@ -120,12 +120,14 @@ export function ShareCardDialog({
       await navigator.clipboard.write([
         new ClipboardItem({ "image/png": Promise.resolve(stage.blob) }),
       ]);
-      notify(t("图片已复制"));
+      notifyAction(t("图片已复制"));
       onOpenChange(false);
     } catch {
       // Firefox writes text and nothing else, and every browser refuses on an
       // insecure origin. Saying which is not useful; saying what still works is.
-      notify(t("这个浏览器不能复制图片，可以先保存再发送"), { type: "error" });
+      notifyAction(t("这个浏览器不能复制图片，可以先保存再发送"), {
+        type: "error",
+      });
     } finally {
       setBusy(false);
     }

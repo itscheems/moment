@@ -22,7 +22,7 @@ import {
   siteDisplayName,
   type IdentityFace,
 } from "./SiteIdentity";
-import { notify } from "./Feedback";
+import { notifyAction } from "./ActionToast";
 import { Icon } from "./icons";
 import styles from "./TimelineInteractions.module.css";
 import tooltipStyles from "./Tooltip.module.css";
@@ -205,19 +205,19 @@ export function ShareMenu({
     try {
       if (!navigator.clipboard) throw new Error("clipboard unavailable");
       await navigator.clipboard.writeText(url());
-      notify(t("链接已复制"));
+      notifyAction(t("链接已复制"));
     } catch {
-      notify(t("暂时无法复制链接"), { type: "error" });
+      notifyAction(t("暂时无法复制链接"), { type: "error" });
     }
   };
 
   const share = async () => {
     try {
       await navigator.share({ title, url: url() });
-      notify(t("已打开系统分享"));
+      notifyAction(t("已打开系统分享"));
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") return;
-      notify(t("暂时无法分享"), { type: "error" });
+      notifyAction(t("暂时无法分享"), { type: "error" });
     }
   };
 

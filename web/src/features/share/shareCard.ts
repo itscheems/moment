@@ -997,7 +997,13 @@ function layOutBody(
       : undefined;
     const wrapped = runs
       ? runs.map((line) => line.map((run) => run.text).join(""))
-      : wrap(ruler, block.text, contentWidth - indent);
+      : block.text
+          .split("\n")
+          .flatMap((line, _, lines) =>
+            line === "" && lines.length > 1
+              ? [""]
+              : wrap(ruler, line, contentWidth - indent),
+          );
     if (exactExcerpt && used + wrapped.length > maxLines)
       throw new ShareCardTooLongError();
     const shown = wrapped.slice(0, Math.max(maxLines - used, 0));
@@ -1795,7 +1801,17 @@ export function shareCardBlocks(html: string): ShareCardBlock[] {
         continue;
       }
       if (tag === "p") {
-        const text = flat(node);
+        for (const br of node.querySelectorAll("br")) {
+          // Goldmark emits a formatting newline after an explicit break.
+          const next = br.nextSibling;
+          if (next instanceof Text) next.data = next.data.replace(/^\n/, "");
+          br.replaceWith("\n");
+        }
+        const text = (node.textContent ?? "")
+          .split("\n")
+          .map((line) => line.replace(/\s+/g, " ").trim())
+          .join("\n")
+          .trim();
         if (text !== "") blocks.push({ kind: "text", text });
         continue;
       }

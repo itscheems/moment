@@ -9,7 +9,7 @@ import {
 import { afterEach, expect, it, vi } from "vitest";
 import { toast } from "sonner";
 import { CodeBlockCopy } from "./CodeBlockCopy";
-import { CodeCopyFeedback } from "./CodeCopyFeedback";
+import { ActionToaster } from "../ActionToast";
 
 afterEach(() => {
   act(() => toast.dismiss());
@@ -24,14 +24,14 @@ function setup(writeText = vi.fn().mockResolvedValue(undefined)) {
   vi.stubGlobal("navigator", { clipboard: { writeText } });
   render(
     <>
-      <CodeCopyFeedback />
+      <ActionToaster />
       <CodeBlockCopy source={'const river = "<河流>&";\n  river();\n'} />
     </>,
   );
   return writeText;
 }
 
-it("copies exact text and resets its icon and independent toast after 1.2 seconds", async () => {
+it("copies exact text and resets its icon and toast after 1.2 seconds", async () => {
   const writeText = setup();
   const button = screen.getByRole("button", { name: "复制代码" });
   expect(button).toHaveTextContent("");

@@ -1,7 +1,6 @@
 import { t } from "../../i18n";
 import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
 import {
   Button,
   type ButtonProps,
@@ -9,7 +8,9 @@ import {
 import { CopyIcon } from "@content-notion/components/icons/copy-icon";
 import { CheckIcon } from "@content-notion/components/icons/check-icon";
 import { writeToClipboard } from "@content-notion/lib/clipboard";
-import { CODE_COPY_TIMEOUT, CODE_COPY_TOASTER } from "./CodeCopyFeedback";
+import { notifyAction } from "../ActionToast";
+
+const CODE_COPY_TIMEOUT = 1_200;
 
 /** Shared clipboard feedback; positioning remains the caller's responsibility. */
 export function ClipboardCopyButton({
@@ -42,16 +43,10 @@ export function ClipboardCopyButton({
     try {
       await writeToClipboard(typeof source === "function" ? source() : source);
     } catch {
-      toast.error(errorLabel, {
-        toasterId: CODE_COPY_TOASTER,
-        duration: 6_000,
-      });
+      notifyAction(errorLabel, { type: "error" });
       return;
     }
-    toast(t("已复制到剪贴板"), {
-      toasterId: CODE_COPY_TOASTER,
-      duration: CODE_COPY_TIMEOUT,
-    });
+    notifyAction(t("已复制到剪贴板"), { duration: CODE_COPY_TIMEOUT });
     if (mounted.current) {
       clearTimeout(timer.current);
       setCopied(true);

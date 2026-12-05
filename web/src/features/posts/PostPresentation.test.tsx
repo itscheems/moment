@@ -18,6 +18,7 @@ import { MentionProvider } from "../../app/mentions";
 import { makeAccountLimits } from "../../test/accountFixtures";
 import { NavigationProvider } from "../../app/navigation";
 import { FeedbackProvider } from "../../components/Feedback";
+import { toast } from "sonner";
 import { SessionProvider, useSession } from "../auth/SessionProvider";
 import { PostPresentation } from "./PostPresentation";
 import { LikeProvider } from "../notifications/LikeAction";
@@ -26,6 +27,7 @@ import postCss from "./PostPresentation.module.css?inline";
 
 afterEach(async () => {
   cleanup();
+  toast.dismiss();
   await act(async () => {
     await new Promise<void>((resolve) =>
       requestAnimationFrame(() => resolve()),
@@ -1057,7 +1059,8 @@ describe("shared post presentation", () => {
         "https://moment.example/m/01K2ABCDEF0123456789ABCDE0",
       );
     });
-    expect(screen.getByRole("dialog", { name: "链接已复制" })).toBeVisible();
+    const toasts = within(screen.getByRole("region", { name: /操作反馈/ }));
+    expect(await toasts.findByText("链接已复制")).toBeVisible();
     expect(window.location.pathname).toBe("/");
     expect(window.scrollY).toBe(420);
     await waitFor(() => expect(trigger).toHaveFocus());
