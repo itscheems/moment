@@ -9,7 +9,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as cards from "./shareCard";
-import * as feedback from "../../components/Feedback";
+import * as actionToast from "../../components/ActionToast";
 import { ShareCardDialog } from "./ShareCardDialog";
 
 const input: cards.ShareCardInput = {
@@ -28,7 +28,9 @@ beforeEach(() => {
   vi.spyOn(cards, "renderShareCard").mockResolvedValue(
     new Blob(["png"], { type: "image/png" }),
   );
-  vi.spyOn(feedback, "notify").mockImplementation(() => "notification");
+  vi.spyOn(actionToast, "notifyAction").mockImplementation(
+    () => "notification",
+  );
   vi.stubGlobal(
     "URL",
     class extends URL {
@@ -136,7 +138,7 @@ describe("sharing an exact excerpt", () => {
     await screen.findByRole("img");
     fireEvent.click(screen.getByRole("button", { name: "复制图片" }));
     await waitFor(() =>
-      expect(feedback.notify).toHaveBeenCalledWith(
+      expect(actionToast.notifyAction).toHaveBeenCalledWith(
         "这个浏览器不能复制图片，可以先保存再发送",
         { type: "error" },
       ),

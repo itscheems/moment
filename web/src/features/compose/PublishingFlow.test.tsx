@@ -10,6 +10,7 @@ import {
   within,
 } from "@testing-library/react";
 import { StrictMode } from "react";
+import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { mediaPreviewUrl } from "../../api/mediaUrls";
@@ -416,6 +417,7 @@ describe("owner composing flow", () => {
 
   afterEach(() => {
     cleanup();
+    toast.dismiss();
     FakeBroadcastChannel.reset();
     ControlledUploadRequest.reset();
     vi.restoreAllMocks();
@@ -643,15 +645,9 @@ describe("owner composing flow", () => {
       () => expect(screen.getByText("十秒内写下这一刻")).toBeInTheDocument(),
       { timeout: 3_000 },
     );
-    const published = screen.getByRole("dialog", {
-      name: "Moment 已发布",
-    });
-    expect(
-      within(published).getByRole("button", { name: "查看 Moment" }),
-    ).toBeInTheDocument();
-    fireEvent.click(
-      within(published).getByRole("button", { name: "查看 Moment" }),
-    );
+    const toasts = within(screen.getByRole("region", { name: /操作反馈/ }));
+    expect(await toasts.findByText("Moment 已发布")).toBeVisible();
+    fireEvent.click(toasts.getByRole("button", { name: "查看 Moment" }));
     expect(window.location.pathname).toBe("/m/01K2ABCDEF0123456789ABCDE0");
   });
 
@@ -1647,11 +1643,8 @@ describe("owner composing flow", () => {
     );
 
     fireEvent.keyDown(inline, { key: "Enter", metaKey: true });
-    await waitFor(() =>
-      expect(
-        screen.getByRole("dialog", { name: "Moment 已发布" }),
-      ).toBeInTheDocument(),
-    );
+    const toasts = within(screen.getByRole("region", { name: /操作反馈/ }));
+    expect(await toasts.findByText("Moment 已发布")).toBeVisible();
     const create = fetcher.mock.calls.find(
       ([url, init]) =>
         String(url) === "/api/v1/posts" && init?.method === "POST",
@@ -2997,9 +2990,10 @@ describe("owner composing flow", () => {
       "csrf-from-cookie",
     );
     expect(window.localStorage.getItem(composeDraftKey(instance))).toBeNull();
-    const saved = screen.getByRole("dialog", { name: "Moment 已保存" });
+    const toasts = within(screen.getByRole("region", { name: /操作反馈/ }));
+    expect(await toasts.findByText("Moment 已保存")).toBeVisible();
     expect(
-      within(saved).getByRole("button", { name: "查看 Moment" }),
+      toasts.getByRole("button", { name: "查看 Moment" }),
     ).toBeInTheDocument();
   });
 

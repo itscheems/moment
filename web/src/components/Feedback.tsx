@@ -9,7 +9,7 @@ import {
 
 import { Icon } from "./icons";
 import { LoginToastGlass } from "./LoginToastGlass";
-import { CodeCopyFeedback } from "./content/CodeCopyFeedback";
+import { ActionToaster } from "./ActionToast";
 import styles from "./Feedback.module.css";
 
 interface FeedbackData {
@@ -171,7 +171,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
   return (
     <Toast.Provider limit={3} timeout={SUCCESS_TIMEOUT} toastManager={feedback}>
       {children}
-      <CodeCopyFeedback />
+      <ActionToaster />
       <Toast.Portal>
         <FeedbackViewport />
       </Toast.Portal>

@@ -1,0 +1,25 @@
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: var(--target-size);
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  color: var(--text-primary);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-popover);
+  font: 700 var(--text-sm) / 1.35 var(--font-sans);
+}
+
+.content {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.icon {
+  display: flex;
+  flex: none;
+  color: var(--danger);
+}

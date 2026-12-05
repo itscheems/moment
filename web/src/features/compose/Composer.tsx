@@ -41,6 +41,7 @@ import {
 import { useNavigation } from "../../app/navigation";
 import { ActionTooltip } from "../../components/TimelineInteractions";
 import { notify } from "../../components/Feedback";
+import { notifyAction } from "../../components/ActionToast";
 import { MarkdownBody } from "../../components/content/MarkdownBody";
 import { MediaComposer } from "../media/MediaComposer";
 import { ImageGrid } from "../media/ImageGrid";
@@ -1493,7 +1494,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(
         setAnnouncement(
           post ? t("已保存") : repostOnly ? t("已转发") : t("已发布"),
         );
-        notify(
+        notifyAction(
           post
             ? t("Moment 已保存")
             : repostOnly
@@ -1502,7 +1503,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(
           {
             action: {
               label: t("查看 Moment"),
-              onAction: () => navigate(`/m/${encodeURIComponent(saved.id)}`),
+              onClick: () => navigate(`/m/${encodeURIComponent(saved.id)}`),
             },
           },
         );
