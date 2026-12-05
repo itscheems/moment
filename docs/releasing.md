@@ -2,7 +2,7 @@
 
 Moment v0 supports CGo-free native archives for Linux, macOS, and Windows on
 amd64 and arm64. The container target is Linux and runs as fixed UID/GID 65532
-with `/data` as its only writable authority volume. Go 1.26.10, Node 24.19.0,
+with `/data` as its only writable authority volume. Go 1.26.11, Node 24.19.0,
 pnpm 10.34.5, and the release tools are pinned in `.mise.toml`. The source
 vulnerability wrapper pins govulncheck and builds it with the selected Go
 toolchain.

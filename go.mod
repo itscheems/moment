@@ -2,7 +2,7 @@ module github.com/moment/moment
 
 go 1.26.0
 
-toolchain go1.26.10
+toolchain go1.26.11
 
 require (
 	github.com/coreos/go-oidc/v3 v3.20.0

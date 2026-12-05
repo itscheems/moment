@@ -180,10 +180,10 @@
     {
       "ecosystem": "Go",
       "name": "Go standard library",
-      "version": "go1.26.10",
+      "version": "go1.26.11",
       "license": "BSD-3-Clause",
       "source": "https://go.dev/LICENSE",
-      "purl": "pkg:golang/stdlib@go1.26.10"
+      "purl": "pkg:golang/stdlib@go1.26.11"
     },
     {
       "ecosystem": "Go",
